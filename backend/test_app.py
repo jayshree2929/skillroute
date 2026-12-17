@@ -74,8 +74,12 @@ class MatcherApiTests(unittest.TestCase):
             self.assertEqual(manifest.status_code, 200)
             self.assertIn(b'"display": "standalone"', manifest.data)
 
-    def test_cors_allows_vite_on_localhost_and_loopback(self):
-        for origin in ("http://localhost:5173", "http://127.0.0.1:5173"):
+    def test_cors_allows_vite_and_github_pages_origins(self):
+        for origin in (
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "https://jayshree2929.github.io",
+        ):
             with self.subTest(origin=origin):
                 response = self.client.get("/api/health", headers={"Origin": origin})
                 self.assertEqual(

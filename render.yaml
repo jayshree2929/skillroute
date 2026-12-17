@@ -11,3 +11,5 @@ services:
         value: "true"
       - key: DATABASE_PATH
         value: /tmp/skillroute-demo.sqlite3
+      - key: FRONTEND_ORIGIN
+        value: https://jayshree2929.github.io

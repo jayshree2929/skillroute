@@ -239,7 +239,8 @@ def create_app(database_path=None):
             origin.strip()
             for origin in os.environ.get(
                 "FRONTEND_ORIGIN",
-                "http://localhost:5173,http://127.0.0.1:5173",
+                "http://localhost:5173,http://127.0.0.1:5173,"
+                "https://jayshree2929.github.io",
             ).split(",")
             if origin.strip()
         }
