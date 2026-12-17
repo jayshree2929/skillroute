@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skillroute</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#"><span class="brand-mark">&#9678;</span><span>skillroute</span></a>
+        <nav class="top-nav"><a href="#how-it-works">How it works</a><a href="#matcher">Explore roles</a></nav>
+        <a class="nav-cta" href="#matcher">Find my match &#8599;</a>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+            <h1>Good work<br />finds <em>you.</em></h1>
+            <p class="hero-description">Tell us what you're good at. We'll find the roles where your skills can make a difference.</p>
+            <a class="text-link" href="#matcher">Find your fit &#8595;</a>
+            <div class="hero-note">
+              <span class="avatar-stack"><i>J</i><i>M</i><i>A</i></span>
+              <span>People-first matching, powered by your skills</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Illustration of a career path">
+            <div class="art-sun"></div>
+            <div class="art-label label-one"><span class="label-icon">&#10022;</span><span>Skills that stand out<small>Python · Data · Design</small></span></div>
+            <div class="art-label label-two"><span class="label-icon lavender">&#9638;</span><span>A role that fits<small>Made for your next move</small></span></div>
+            <div class="path-line"></div>
+            <div class="person"><div class="person-head"></div><div class="person-body"></div><div class="person-leg leg-left"></div><div class="person-leg leg-right"></div></div>
+            <div class="art-ground"></div>
+            <span class="sparkle sparkle-a">✳</span><span class="sparkle sparkle-b">✳</span>
+            <div class="art-caption">A little more you. A lot more possibility.</div>
+          </div>
+        </section>
+
+        <section id="matcher" class="matcher-section">
+          <div class="section-heading">
+            <span class="eyebrow">LET'S GET TO KNOW YOU</span>
+            <h2>Your skills are a great place to start.</h2>
+            <p>Add the things you know, or let your resume do the talking.</p>
+          </div>
+          <div class="matcher-card">
+            <div class="form-panel">
+              <div class="form-topline"><span class="step-number">01</span><span>YOUR PROFILE</span><span class="form-time">About 1 minute</span></div>
+              <form id="match-form">
+                <label class="field-label" for="name">What should we call you? <span>OPTIONAL</span></label>
+                <input id="name" name="name" class="text-input" placeholder="Your first name" maxlength="120" />
+                <label class="field-label skill-label" for="skills">What are you good at? <span>ADD A FEW SKILLS</span></label>
+                <textarea id="skills" name="skills" class="text-input skills-input" placeholder="e.g. Python, data analysis, communication" rows="3"></textarea>
+                <p class="field-hint">Separate skills with commas. Include tools, strengths, or things you're learning.</p>
+                <div class="or-divider"><span>OR ADD YOUR RESUME</span></div>
+                <div class="upload-box" id="upload-box">
+                  <input id="resume" class="file-input" type="file" name="resume" accept=".pdf,.docx,.txt" />
+                  <label class="upload-content" id="upload-content" for="resume"><span class="upload-icon">&#8679;</span><span class="upload-copy"><strong id="resume-name">Drop your resume here, or browse</strong><small id="resume-meta">PDF, DOCX or TXT · Up to 5 MB</small></span></label>
+                  <button class="remove-file" id="remove-resume" type="button" aria-label="Remove resume" hidden>&#10005;</button>
+                </div>
+                <p class="error-message" id="form-error" role="alert" hidden></p>
+                <button class="submit-button" id="submit-button" type="submit" disabled>Find my matches &#8594;</button>
+                <p class="privacy-note"><span class="privacy-dot"></span> Your details are used to find matching roles.</p>
+              </form>
+            </div>
+            <aside class="match-preview">
+              <div class="preview-top"><span class="preview-icon">&#10022;</span><span>THE RIGHT FIT, NOT JUST ANY FIT</span></div>
+              <h3>More than a<br />keyword search.</h3>
+              <p>We look at the skills behind your experience, then connect the dots to roles where you can thrive.</p>
+              <div class="preview-divider"></div>
+              <div class="preview-point"><span>&#10003;</span><div><strong>Skills-first</strong><small>Your abilities lead the way</small></div></div>
+              <div class="preview-point"><span>&#10003;</span><div><strong>Made transparent</strong><small>See what matches—and what to grow</small></div></div>
+              <div class="preview-point"><span>&#10003;</span><div><strong>Built for possibility</strong><small>Discover roles you might not expect</small></div></div>
+              <div class="preview-foot"><span>YOUR NEXT MOVE, MADE CLEARER</span><span>&#8599;</span></div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="results" class="results-section" hidden aria-live="polite">
+          <div class="results-heading">
+            <div><span class="eyebrow">A FEW PLACES YOU COULD GO</span><h2 id="results-title"></h2><p id="results-summary"></p></div>
+            <span class="result-count" id="result-count"></span>
+          </div>
+          <div class="detected-skills" id="detected-skills" hidden></div>
+          <div class="job-grid" id="job-grid"></div>
+        </section>
+
+        <section id="how-it-works" class="how-section">
+          <span class="eyebrow">A BETTER WAY TO FIND YOUR FIT</span>
+          <div class="how-content">
+            <h2>Start with what<br />makes you, <em>you.</em></h2>
+            <p>Job titles can be limiting. Your skills aren't. Skillroute helps you see the bigger picture—one thoughtful match at a time.</p>
+            <a href="#matcher" class="text-link">Let's get started &#8594;</a>
+          </div>
+          <span class="how-number">01 <span>— 03</span></span>
+        </section>
+      </main>
+      <footer class="footer">
+        <a class="brand" href="#"><span class="brand-mark">&#9678;</span><span>skillroute</span></a>
+        <span>Good work finds you.</span><span>Thoughtful matches. Better next steps.</span>
+      </footer>
+    </div>
+    <script>
+      const form = document.getElementById("match-form");
+      const skillsInput = document.getElementById("skills");
+      const resumeInput = document.getElementById("resume");
+      const uploadBox = document.getElementById("upload-box");
+      const submitButton = document.getElementById("submit-button");
+      const errorMessage = document.getElementById("form-error");
+
+      function updateSubmitState() {
+        submitButton.disabled = !skillsInput.value.trim() && !resumeInput.files.length;
+      }
+
+      function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.hidden = false;
+      }
+
+      function chooseResume(file) {
+        if (!file) return;
+        const extension = file.name.split(".").pop().toLowerCase();
+        if (!["pdf", "docx", "txt"].includes(extension)) {
+          resumeInput.value = "";
+          showError("Choose a PDF, DOCX, or TXT resume.");
+        } else if (file.size > 5 * 1024 * 1024) {
+          resumeInput.value = "";
+          showError("Your resume must be 5 MB or smaller.");
+        } else {
+          errorMessage.hidden = true;
+          document.getElementById("resume-name").textContent = file.name;
+          document.getElementById("resume-meta").textContent =
+            `${Math.ceil(file.size / 1024)} KB · Ready to scan`;
+          uploadBox.classList.add("has-file");
+          document.getElementById("remove-resume").hidden = false;
+        }
+        updateSubmitState();
+      }
+
+      function addText(parent, tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = text;
+        parent.append(element);
+        return element;
+      }
+
+      function showMatches(payload, name) {
+        const results = document.getElementById("results");
+        const grid = document.getElementById("job-grid");
+        const detected = document.getElementById("detected-skills");
+        grid.replaceChildren();
+        detected.replaceChildren();
+
+        document.getElementById("results-title").textContent = name
+          ? `${name}, meet your next move.`
+          : "Here's where your skills could take you.";
+        document.getElementById("results-summary").textContent =
+          `We found ${payload.matches.length} roles based on your profile.`;
+        document.getElementById("result-count").textContent =
+          `${payload.matches.length} MATCHES`;
+
+        if (payload.skills.length) {
+          addText(detected, "span", "", "YOUR SKILLS");
+          payload.skills.forEach((skill) => addText(detected, "span", "skill-chip", skill));
+          detected.hidden = false;
+        } else {
+          detected.hidden = true;
+        }
+
+        payload.matches.forEach((job, index) => {
+          const card = document.createElement("article");
+          card.className = "job-card";
+          const top = addText(card, "div", "job-card-top", "");
+          addText(top, "span", `company-symbol symbol-${index % 4}`, job.company.slice(0, 1));
+          const score = addText(top, "span", "score-pill", `${job.score}% match`);
+          const scoreDot = document.createElement("span");
+          score.prepend(scoreDot);
+          addText(card, "p", "company-name", job.company);
+          addText(card, "h3", "", job.title);
+
+          const meta = addText(card, "div", "job-meta", "");
+          addText(meta, "span", "", `⌖ ${job.location}`);
+          addText(meta, "span", "", `▣ ${job.level}`);
+          addText(card, "p", "job-description", job.description);
+
+          const matched = addText(card, "div", "job-skills", "");
+          job.matched_skills.slice(0, 4).forEach((skill) =>
+            addText(matched, "span", "matched-chip", `✓ ${skill}`)
+          );
+          if (job.missing_skills.length) {
+            addText(card, "p", "growth-note", `Grow your fit: ${job.missing_skills.slice(0, 2).join(", ")}`);
+          }
+
+          const link = addText(card, "a", "job-link", "Explore role ↗");
+          link.href = `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(job.title)}`;
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          grid.append(card);
+        });
+
+        results.hidden = false;
+        results.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      skillsInput.addEventListener("input", updateSubmitState);
+      resumeInput.addEventListener("change", () => chooseResume(resumeInput.files[0]));
+      document.getElementById("remove-resume").addEventListener("click", () => {
+        resumeInput.value = "";
+        document.getElementById("resume-name").textContent = "Drop your resume here, or browse";
+        document.getElementById("resume-meta").textContent = "PDF, DOCX or TXT · Up to 5 MB";
+        uploadBox.classList.remove("has-file");
+        document.getElementById("remove-resume").hidden = true;
+        updateSubmitState();
+      });
+      uploadBox.addEventListener("dragover", (event) => event.preventDefault());
+      uploadBox.addEventListener("drop", (event) => {
+        event.preventDefault();
+        const file = event.dataTransfer.files[0];
+        if (!file) return;
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        resumeInput.files = transfer.files;
+        chooseResume(file);
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        errorMessage.hidden = true;
+        const originalLabel = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = "Finding your matches…";
+        try {
+          const response = await fetch("/api/match", {
+            method: "POST",
+            body: new FormData(form),
+          });
+          const payload = await response.json();
+          if (!response.ok) throw new Error(payload.error || "Something went wrong. Please try again.");
+          showMatches(payload, document.getElementById("name").value.trim());
+        } catch (error) {
+          showError(error.message || "Couldn't connect to the matching service. Is the API running?");
+        } finally {
+          submitButton.textContent = originalLabel;
+          updateSubmitState();
+        }
+      });
+    </script>
+  </body>
+</html>

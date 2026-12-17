@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: skillroute-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn backend.app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: DATABASE_PATH
+        value: /tmp/skillroute-demo.sqlite3
