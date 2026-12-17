@@ -1,0 +1,9 @@
+{
+  "name": "Skillroute",
+  "short_name": "Skillroute",
+  "description": "Find job matches tailored to your skills and experience.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f6",
+  "theme_color": "#276b4a"
+}

@@ -261,6 +261,10 @@ def create_app(database_path=None):
             str(Path(app.config["FRONTEND_DIR"]) / "src"), "styles.css"
         )
 
+    @app.get("/manifest.json")
+    def frontend_manifest():
+        return send_from_directory(app.config["FRONTEND_DIR"], "manifest.json")
+
     @app.get("/api/health")
     def health():
         return jsonify({"status": "ok"})
@@ -347,4 +351,8 @@ def create_app(database_path=None):
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=os.environ.get("FLASK_DEBUG") == "1", port=5000)
+    app.run(
+        host=os.environ.get("HOST", "0.0.0.0"),
+        debug=os.environ.get("FLASK_DEBUG") == "1",
+        port=5000,
+    )

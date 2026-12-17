@@ -70,6 +70,9 @@ class MatcherApiTests(unittest.TestCase):
         with self.client.get("/src/styles.css") as stylesheet:
             self.assertEqual(stylesheet.status_code, 200)
             self.assertIn(b".submit-button", stylesheet.data)
+        with self.client.get("/manifest.json") as manifest:
+            self.assertEqual(manifest.status_code, 200)
+            self.assertIn(b'"display": "standalone"', manifest.data)
 
     def test_cors_allows_vite_on_localhost_and_loopback(self):
         for origin in ("http://localhost:5173", "http://127.0.0.1:5173"):
