@@ -263,7 +263,9 @@ def create_app(database_path=None):
 
     @app.get("/manifest.json")
     def frontend_manifest():
-        return send_from_directory(app.config["FRONTEND_DIR"], "manifest.json")
+        return send_from_directory(
+            str(Path(app.config["FRONTEND_DIR"]) / "public"), "manifest.json"
+        )
 
     @app.get("/api/health")
     def health():
